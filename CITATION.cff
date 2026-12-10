@@ -1,15 +1,10 @@
 cff-version: 1.2.0
 message: Please cite this software using these metadata.
-# title: Sigla/Nome + descrição curta (até 80 caracteres)
-title: "[SIGLA/Nome] - Descrição curta do projeto (até 80 caracteres)"
-# abstract: Descrição completa do projeto (até 500 caracteres)
-abstract: "[Descrição completa do projeto, até 500 caracteres. Descreva o objetivo, a solução proposta, as tecnologias utilizadas e os principais resultados.]"
-# Adicione ou remova autores conforme a composição da equipe.
-# Para cada integrante, preencha family-names com o sobrenome e given-names com os demais nomes.
-# Mantenha os professores como autores quando essa for a orientação da disciplina.
+title: "Image Upscaler - Análise e aprimoramento de imagens"
+abstract: "O projeto propõe uma aplicação web para analisar imagens e aprimorar sua resolução e qualidade por meio de Super-Resolution baseada em inteligência artificial. A solução utiliza HTML, CSS, JavaScript, Node.js, OpenCV.js e a API da Replicate, com o modelo P-Image-Upscale. O sistema realiza análises antes e depois do processamento, extraindo características e métricas para comparar os resultados e avaliar as melhorias obtidas."
 authors:
-  - family-names: 
-    given-names: 
+  - family-names: Mendes
+    given-names: Souza Lima
   - family-names: 
     given-names: 
   - family-names: 
@@ -29,10 +24,9 @@ authors:
     family-names: 
     given-names: 
 keywords:
-  - 
-  - 
+  - image-upscaler
+
 repository-code: 
 license: CC-BY-4.0
 version: 1.0.0
-# date-released: data da entrega final, no formato AAAA-MM-DD
-date-released: AAAA-MM-DD
+date-released: 2026-12-08
