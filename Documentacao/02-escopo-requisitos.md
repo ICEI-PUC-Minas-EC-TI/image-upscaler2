@@ -1,57 +1,41 @@
 # Escopo e Requisitos
 
-Preencha as seções abaixo conforme a natureza do projeto e as orientações da disciplina.
-
----
-
 ## Escopo da solução
 
-[Descreva o que será entregue pelo projeto. Informe se a solução será um sistema embarcado, um dispositivo, um circuito, uma aplicação, uma plataforma, um algoritmo, um modelo, uma simulação ou uma combinação de hardware e software.]
+O projeto consiste no desenvolvimento de uma aplicação web, composta por frontend em HTML, CSS e JavaScript e backend em Node.js. A solução permite o envio e análise de imagens, definição de parâmetros de processamento, ampliação por inteligência artificial, análise posterior e comparação entre as imagens original e processada, com geração de relatórios textuais. Não envolve desenvolvimento de hardware.
 
 ---
 
 ## Fora do escopo
 
-[Liste funcionalidades, temas ou entregas que não fazem parte desta versão do projeto, para deixar claros os limites do trabalho.]
-
----
-
-## Requisitos funcionais
-
-Liste as funcionalidades que o sistema, dispositivo, aplicação ou ferramenta deve oferecer.
-
-| ID | Requisito | Prioridade | Observações |
-| --- | --- | --- | --- |
-| RF-001 | [Descreva o requisito funcional] | [Alta/Média/Baixa] | [Observações] |
-
----
-
-## Requisitos não funcionais
-
-Liste requisitos relacionados a qualidade, desempenho, tempo de resposta, confiabilidade, segurança, usabilidade, disponibilidade, privacidade, compatibilidade, acessibilidade ou manutenibilidade.
-
-| ID | Requisito | Prioridade | Observações |
-| --- | --- | --- | --- |
-| RNF-001 | [Descreva o requisito não funcional] | [Alta/Média/Baixa] | [Observações] |
-
----
-
-## Requisitos físicos e ambientais
-
-Preencha apenas se o projeto envolver hardware. Considere alimentação, consumo, tensões e correntes de operação, interfaces e protocolos, faixa de temperatura e umidade, dimensões e peso, robustez e normas aplicáveis.
-
-| ID | Requisito | Valor ou faixa | Observações |
-| --- | --- | --- | --- |
-| RF-HW-001 | [Descreva o requisito físico ou ambiental] | [Ex.: 5 V, até 500 mA] | [Observações] |
-
----
+-Desenvolvimento de aplicativo mobile ou sistema embarcado.
+-Armazenamento permanente de imagens e histórico de processamento.
+-Processamento simultâneo de múltiplas imagens.
+-Criação ou treinamento de modelos próprios de inteligência artificial.
+-Edição manual de imagens e ajustes avançados.
+-Garantia de recuperação fiel de detalhes perdidos ou comprovação de autenticidade das imagens.
+-Utilização para fins médicos, judiciais ou forenses.
 
 ## Restrições
 
-[Liste restrições técnicas, acadêmicas, legais, de prazo, de custo, de infraestrutura, de disponibilidade de componentes, de acesso a dados ou de ferramentas.]
+-Necessidade de conexão com a internet para acessar as APIs externas.
+-Dependência da disponibilidade dos serviços Replicate e OpenAI.
+-Necessidade de chaves de API válidas para utilizar os serviços.
+-Custos e limites de utilização condicionados às contas e aos planos dos provedores.
+-Dependência de um ambiente com Node.js para execução do backend.
+-Aceitação de imagens nos formatos PNG e JPEG pela interface.
+-Limitação do histórico ao período da sessão, sem armazenamento permanente.
+-Resultados sujeitos às limitações dos modelos de inteligência artificial utilizados.
 
 ---
 
 ## Critérios de sucesso
 
-[Descreva como a equipe e os professores poderão avaliar se a solução atende ao objetivo proposto. Inclua métricas, evidências, testes de bancada, medições ou resultados esperados, quando aplicável.]
+-Realizar o upload e a análise de imagens nos formatos PNG e JPEG.
+-Calcular e apresentar corretamente as métricas de resolução, nitidez, luminosidade, contraste e estimativa de ruído.
+-Executar o upscale utilizando a Replicate, verificando o aumento da resolução da imagem.
+-Gerar relatórios comparativos entre imagens originais e processadas utilizando a OpenAI.
+-Manter o histórico dos processamentos durante a sessão.
+-Validar o funcionamento das integrações por meio de testes com diferentes imagens, observando melhorias, limitações e possíveis artefatos introduzidos pela IA.
+
+O projeto será considerado satisfatório quando o fluxo de processamento funcionar de ponta a ponta e os resultados forem apresentados corretamente ao usuário.
