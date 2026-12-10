@@ -1,18 +1,14 @@
 # Contexto, Problema e Justificativa
 
-Preencha as seções abaixo conforme as orientações da disciplina. Este conteúdo pode ser incorporado a relatórios parciais ou ao relatório final do projeto.
-
----
-
 ## Contexto
 
-[Apresente o tema do projeto e o cenário em que ele se insere. Explique brevemente a área, o público ou o ambiente relacionado ao trabalho.]
+O projeto está inserido na área de processamento digital de imagens e inteligência artificial. É voltado a usuários que necessitam melhorar a qualidade visual de imagens digitais, especialmente aquelas com baixa resolução, pixelização ou perda de nitidez, por meio de análise e ampliação automatizada.
 
 ---
 
 ## Problema
 
-[Descreva o problema, necessidade, oportunidade ou desafio que o projeto busca resolver ou investigar.]
+Imagens digitais com baixa resolução, pixelização ou perda de nitidez podem apresentar qualidade visual insatisfatória. O desafio é ampliar essas imagens e melhorar sua aparência sem comprometer suas características originais, além de avaliar se o processamento realmente trouxe melhorias ou introduziu novos artefatos.
 
 ---
 
@@ -20,22 +16,24 @@ Preencha as seções abaixo conforme as orientações da disciplina. Este conte�
 
 ### Objetivo geral
 
-[Descreva, em uma frase ou parágrafo curto, o principal objetivo do projeto.]
+Desenvolver uma aplicação web capaz de analisar, ampliar e avaliar a qualidade de imagens digitais utilizando técnicas de visão computacional e serviços de inteligência artificial, identificando melhorias e possíveis alterações causadas pelo processamento.
 
 ### Objetivos específicos
 
-* [Objetivo específico 1]
-* [Objetivo específico 2]
-* [Objetivo específico 3]
+* Analisar características das imagens, como resolução, nitidez, luminosidade, contraste e ruído, utilizando OpenCV.js.
+
+* Ampliar imagens digitais por meio de um modelo de inteligência artificial integrado à Replicate.
+
+* Comparar as imagens originais e processadas utilizando a OpenAI, gerando relatórios sobre as melhorias e possíveis perdas visuais.
 
 ---
 
 ## Justificativa
 
-[Explique a relevância do projeto. Por que desenvolver esta solução? Quais benefícios técnicos, sociais, acadêmicos, econômicos ou educacionais ela pode trazer?]
+O projeto é relevante por oferecer uma solução acessível para melhorar a qualidade visual de imagens digitais. Além da ampliação, a análise e comparação dos resultados permitem identificar melhorias e possíveis perdas de qualidade. Academicamente, proporciona a aplicação prática de conceitos de programação, visão computacional e inteligência artificial, integrando diferentes tecnologias em um único sistema.
 
 ---
 
 ## Público-alvo
 
-[Indique quem são os usuários, beneficiários ou interessados na solução proposta.]
+Usuários que desejam melhorar a qualidade de imagens digitais, como estudantes, criadores de conteúdo, fotógrafos e pessoas que trabalham com edição de imagens, além de interessados em aplicações de visão computacional e inteligência artificial.
