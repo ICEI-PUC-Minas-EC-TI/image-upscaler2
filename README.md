@@ -1,59 +1,76 @@
-# [SIGLA/Nome do projeto] - [Descrição curta do projeto, até 80 caracteres]
-
-Template para Trabalhos Interdisciplinares (TI) do curso de Engenharia de Computação. Este repositório deve ser clonado e preenchido conforme as orientações de cada disciplina.
-
-> **Orientação importante:** preencha corretamente o arquivo `CITATION.cff`.
-> O campo `title` deve seguir o mesmo título usado neste README:
-> `"[SIGLA/Nome] - Descrição curta do projeto (até 80 caracteres)"`.
-> Adicione ou remova autores conforme a composição da equipe.
+# Image Upscaler - Análise e aprimoramento de imagens
 
 ## Informações gerais
 
-* **Disciplina:** [Ex.: TI I, TI II, TI III]
-* **Ano/Semestre:** [Ex.: 2026/1, 2026/2]
+* **Disciplina:** TI II
+* **Ano/Semestre:** 2026/2
 
 ## Alunos integrantes da equipe
 
-* [Nome completo do aluno 1]
-* [Nome completo do aluno 2]
-* [Adicione ou remova integrantes conforme a equipe]
+* Pedro Henrique Mendes Souza Lima
 
 ## Professores responsáveis
 
-* [Nome completo do professor 1]
-* [Nome completo do professor 2]
+* Sandro Jerônimo de Almeida
 
 ## Resumo
 
-[Escreva um ou dois parágrafos resumindo o objetivo do seu projeto.]
+O projeto tem como objetivo disponibilizar uma ferramenta cujo propósito é analisar e aprimorar resolução de imagens.
 
 ## Problema
 
-[Descreva o problema investigado ou resolvido pelo projeto. Explique a necessidade, oportunidade ou desafio identificado.]
+As vezes temos alguma foto guardada a muito tempo como recordação, e aí a imagem por ser antiga, não tem boa resolução e possui muitos ruídos... está aí então um caso usual onde o usuário poderia procurar pela ferramenta disponibilizada ou algum termo semelhante. Portanto essa ferramenta visa resolver pequenos problemas como esse. 
 
 ## Solução proposta
 
-[Explique a solução proposta. Informe se o projeto é um sistema embarcado, dispositivo, circuito, aplicação, plataforma, algoritmo, modelo ou uma combinação de hardware e software.]
+O projeto consiste no desenvolvimento de uma aplicação web para análise e melhoria da qualidade e resolução de imagens, utilizando técnicas de visão computacional e inteligência artificial.
 
 ## Arquitetura da solução
 
-[Descreva os principais componentes da solução e como eles se integram: hardware (sensores, atuadores, microcontroladores, alimentação), firmware, software, banco de dados, APIs, serviços externos, algoritmos ou módulos. Inclua um diagrama de blocos, quando aplicável.]
+1. Análise inicial da imagem
+- O usuário envia uma imagem pelo navegador.
+- O OpenCV.js analisa suas características.
+- São extraídas informações como resolução, quantidade de megapixels e nitidez estimada pela variância do Laplaciano.
+  
+2. Processamento inteligente
+- Um algoritmo de decisão interpreta os resultados da análise.
+- Com base nas características identificadas, seleciona parâmetros adequados para o processamento.
+- A imagem é enviada ao backend, desenvolvido com Node.js e Express, que se comunica com a API da Replicate.
+- O modelo P-Image-Upscale realiza o processo de Super-Resolution baseada em IA, aumentando a resolução e buscando preservar ou melhorar os detalhes.
+  
+3. Análise e apresentação do resultado
+- O OpenCV.js analisa novamente a imagem processada.
+- Os resultados antes e depois são comparados.
+- Via geração de texto, uma I.A faz um relatório comparando ambas imagens.
+- A aplicação apresenta as imagens, as métricas obtidas e permite que o usuário baixe a versão processada.
 
 ## Tecnologias utilizadas
 
-* **Hardware:** [Ex.: ESP32, Arduino, Raspberry Pi, sensores, módulos de comunicação. Deixe em branco se não houver.]
-* **Linguagens:** [Ex.: C, C++, Python, JavaScript]
-* **Frameworks/Bibliotecas:** [Ex.: FreeRTOS, PlatformIO, React, Node.js, Flask]
-* **Ferramentas:** [Ex.: Git, KiCad, Proteus, Wokwi, Docker, VS Code]
+* **Linguagens:** Frontend: HTML, CSS e JavaScript
+* **Frameworks/Bibliotecas:** Node.js nativo, OpenCV.js
+* **Ferramentas:** VS Code
 
 ## Instruções de utilização
 
-[Assim que a primeira versão do sistema estiver disponível, complemente esta seção com as instruções de utilização. Se aplicável, organize em subtítulos: **Montagem** do hardware, **Gravação do firmware**, **Instalação e execução do software**, **Testes**.]
+Acesse a aplicação: abra o protótipo pelo navegador.
+
+Envie uma imagem: clique na área de upload ou arraste uma imagem para ela. São aceitas imagens nos formatos PNG e JPEG.
+
+Visualize a imagem: após o envio, a aplicação apresenta uma prévia da imagem selecionada e suas dimensões.
+
+Aguarde a análise: o sistema utiliza OpenCV.js para identificar características da imagem, como resolução, quantidade de megapixels e nitidez estimada.
+
+Realize o processamento: a imagem é encaminhada ao backend, que utiliza a API da Replicate para executar o modelo de Super-Resolução.
+
+Visualize o resultado: após o processamento, o usuário poderá visualizar a imagem aprimorada e comparar os resultados com a imagem original.
+
+Baixe a imagem: o resultado final poderá ser salvo no dispositivo do usuário.
+
+Observação: o processamento depende da disponibilidade do servidor backend e da comunicação com a API da Replicate.
 
 ## Estrutura do repositório
 
 * **`/Codigo`** — Firmware, aplicações, scripts, simulações, testes e demais arquivos necessários para executar ou reproduzir a solução. Organize esta pasta conforme as exigências da disciplina e a natureza do projeto.
-* **`/Hardware`** — Esquemáticos, PCBs, lista de materiais (BOM), datasheets e mecânica. *(Apague esta pasta se o projeto não envolver hardware.)*
 * **`/Documentacao`** — Relatórios, requisitos, arquitetura, testes e documentação técnica.
 * **`/Artefatos`** — Atas, canvas, diagramas, protótipos, especificações e demais artefatos produzidos.
 * **`/Divulgacao`** — Apresentações, vídeos, fotos e materiais de divulgação.
