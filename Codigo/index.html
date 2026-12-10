@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upscaler</title>
+
+    <style>
+        .upload-area{
+            border: 2px dashed #888;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-area.drag-over{
+            border-color: #3478f6;
+            background-color: rgba(52, 120, 246, 0.1);
+        }
+
+        .upload-area label{
+            display: block;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .upload-area input{
+            cursor: pointer;
+        }
+
+        .preview-area{
+            margin-top: 25px;
+        }
+
+        .preview-area img{
+            display: block;
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            margin: 15px auto;
+            border-radius: 8px;
+        }
+
+        .preview-area[hidden]{
+            display: none;
+        }
+
+
+        .analysis-area{
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <span>Image Upscaler</span>
+        <span class ="topbar-note">Trabalho de T.I:2</span>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro">
+            <h1>Envie uma imagem para tratamento</h1>
+            <p>Formatos aceitos: PNG, JPG e JPEG.</p>
+        </section>
+
+        <section class="ethical-notice">
+            <h2>Aviso sobre o uso de Inteligência Artificial</h2>
+
+            <p>
+                Este sistema utiliza serviços de inteligência artificial
+                para analisar, ampliar e comparar imagens.
+            </p>
+
+            <ul>
+                <li>
+                    As imagens enviadas são encaminhadas à Replicate
+                    e à OpenAI para processamento.
+                </li>
+                <li>
+                    Os resultados são gerados por inteligência artificial
+                    e podem apresentar alterações, imprecisões ou
+                    características artificiais.
+                </li>
+                <li>
+                    O aumento da resolução não garante a recuperação
+                    de detalhes reais da imagem original.
+                </li>
+                <li>
+                    Evite enviar imagens pessoais, confidenciais ou
+                    de terceiros sem autorização adequada.
+                </li>
+                <li>
+                    Os resultados devem ser revisados por uma pessoa
+                    antes de qualquer utilização importante.
+                </li>
+            </ul>
+
+            <p>
+                O sistema não implementa armazenamento permanente
+                das imagens. Os serviços externos podem processar
+                os dados conforme suas próprias políticas.
+            </p>
+
+            <div class="usage-limitations">
+                <h3>Limitações e usos não recomendados</h3>
+
+                <p>
+                    O Image Upscaler possui limitações decorrentes
+                    dos modelos de inteligência artificial utilizados.
+                </p>
+
+                <ul>
+                    <li>
+                        O sistema pode gerar detalhes artificiais
+                        que não existiam na imagem original.
+                    </li>
+                    <li>
+                        O aumento da resolução não garante maior
+                        fidelidade ou recuperação de informações perdidas.
+                    </li>
+                    <li>
+                        Os resultados não devem ser utilizados como
+                        prova de autenticidade ou evidência forense.
+                    </li>
+                    <li>
+                        O sistema não deve ser utilizado para decisões
+                        médicas, judiciais ou outras decisões de alto impacto.
+                    </li>
+                    <li>
+                        Não é recomendado utilizar imagens de terceiros
+                        sem autorização adequada.
+                    </li>
+                </ul>
+
+                <h3>Revisão humana</h3>
+
+                <p>
+                    Todas as imagens processadas e os relatórios gerados
+                    devem ser revisados por uma pessoa antes de serem
+                    compartilhados ou utilizados em outras aplicações.
+                </p>
+            </div>
+        </section>
+
+        <section class="consent-area">
+            <label for="ethical-consent">
+                <input type="checkbox" id="ethical-consent">
+                Confirmo que tenho autorização para utilizar esta imagem
+                e compreendo que ela será enviada a serviços externos
+                de inteligência artificial para processamento.
+            </label>
+        </section>
+
+        <section class="api-keys-panel">
+            <h2>Configuração das APIs</h2>
+
+            <p>Insira suas chaves para utilizar os serviços de IA.</p>
+
+            <div>
+                <label for="replicate-key">Chave da Replicate:</label>
+                <input
+                    type="password"
+                    id="replicate-key"
+                    placeholder="Insira sua chave da Replicate"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div>
+                <label for="openai-key">Chave da OpenAI:</label>
+                <input
+                    type="password"
+                    id="openai-key"
+                    placeholder="Insira sua chave da OpenAI"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button type="button" id="save-api-keys">
+                Salvar chaves
+            </button>
+
+            <p id="api-keys-status">
+                Aguardando configuração das chaves.
+            </p>
+        </section>
+
+
+        <section class="panel send-panel" aria-labelledby="send-title">
+            <div class="panel-heading">
+                <h2 id="send-title">Upload da Imagem</h2>
+            </div>
+
+            <div class="upload-area" id="upload-area">
+                <label for="image-input">
+                    Selecione uma imagem ou Arraste aqui
+                </label>
+
+                <input type="file" id="image-input" accept="image/png, image/jpeg">
+            </div>
+            
+            <div class="preview-area" id="preview-area" hidden>
+                <h3>Pré-visualização</h3>
+
+                <img id="image-preview" alt="Pré-visualização da imagem enviada">
+
+                <p id="image-name"></p>
+                <p id="image-dimensions"></p>
+            </div>
+
+            <div class="analysis-area" id="analysis-area" hidden>
+                <h3>Diagnóstico da imagem</h3>
+
+                <p id="analysis-status">Aguardando análise...</p>
+                
+                
+                <div class="analysis-results">
+                    <p id="resolution-result"></p>
+                    <p id="megapixels-result"></p>
+                    <p id="sharpness-result"></p>
+                    <p id="brightness-result"></p>
+                    <p id="contrast-result"></p>
+                    <p id="noise-result"></p>
+                </div>
+                
+                <div class="decision-area">
+                    <h3>Diagnóstico inteligente</h3>
+                    
+                    <div id="classification-results"></div>
+                    <div id="decision-observations"></div>
+                </div>
+                
+                <div class="processing-area">
+                    <h3>Parâmetros de processamento</h3>
+                    
+                    <p id="upscale-mode-result"></p>
+                    <p id="target-result"></p>
+                    <p id="details-result"></p>
+                    <p id="realism-result"></p>
+                </div>
+                
+                <button id="upscale-button" type="button">
+                    Ampliar imagem com IA
+                </button>
+                
+                <div class="result-area" id="result-area" style="display: none">
+                    <h2>Imagem processada</h2>
+                    
+                    <img
+                    id="result-image"
+                    alt="Imagem após o upscale"
+                    style="max-width: 100%; height: auto;"
+                    >
+                </div>
+
+                <div class="post-analysis-area" id="post-analysis-area" style="display: none;">
+                    <h3>Análise pós-processamento</h3>
+
+                    <p id="post-resolution"></p>
+                    <p id="post-megapixels"></p>
+                    <p id="post-sharpness"></p>
+                    <p id="post-brightness"></p>
+                    <p id="post-contrast"></p>
+                    <p id="post-noise"></p>
+                </div>
+
+                <div class="comparison-area" id="comparison-area" style="display: none;">
+                    <h3>Comparação realizada por IA</h3>
+                    <p id="comparison-status">Aguardando comparação...</p>
+                    <div id="comparison-result"></div>
+                </div>
+
+                <div id="history-area" style="display: none;">
+                    <h3>Histórico da sessão</h3>
+
+                    <p>Imagens processadas nesta sessão.</p>
+
+                    <div id="history-list"></div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+    
+    <script>
+        const replicateKeyInput = document.getElementById("replicate-key");
+        const openaiKeyInput = document.getElementById("openai-key");
+        const saveApiKeysButton = document.getElementById("save-api-keys");
+        const apiKeysStatus = document.getElementById("api-keys-status");
+        const ethicalConsent = document.getElementById("ethical-consent");
+
+        const uploadArea = document.getElementById("upload-area");
+        const imageInput = document.getElementById("image-input");
+        const previewArea = document.getElementById("preview-area");
+        const resultArea = document.getElementById("result-area");
+        const resultImage = document.getElementById("result-image")
+        const upscaleButton = document.getElementById("upscale-button");
+        const postAnalysisArea = document.getElementById("post-analysis-area");
+        const comparisonArea = document.getElementById("comparison-area");
+        const comparisonStatus = document.getElementById("comparison-status");
+        const comparisonResult = document.getElementById("comparison-result");
+        const historyArea = document.getElementById("history-area");
+        const historyList = document.getElementById("history-list");
+
+        const imagePreview = document.getElementById("image-preview");
+        const imageDimensions = document.getElementById("image-dimensions");
+        const imageName = document.getElementById("image-name");
+
+        const analysisArea = document.getElementById("analysis-area");
+        const analysisStatus = document.getElementById("analysis-status");
+        const resolutionResult = document.getElementById("resolution-result");
+        const megapixelsResult = document.getElementById("megapixels-result");
+        const sharpnessResult = document.getElementById("sharpness-result");
+        const brightnessResult = document.getElementById("brightness-result");
+        const contrastResult = document.getElementById("contrast-result");
+        const noiseResult = document.getElementById("noise-result");
+
+        const classificationResults = document.getElementById("classification-results");
+        const decisionObservations = document.getElementById("decision-observations");
+        const upscaleModeResult = document.getElementById("upscale-mode-result");
+        const targetResult = document.getElementById("target-result");
+        const detailsResult = document.getElementById("details-result");
+        const realismResult = document.getElementById("realism-result");
+
+        const postResolution = document.getElementById("post-resolution");
+        const postMegapixels = document.getElementById("post-megapixels");
+        const postSharpness = document.getElementById("post-sharpness");
+        const postBrightness = document.getElementById("post-brightness");
+        const postContrast = document.getElementById("post-contrast");
+        const postNoise = document.getElementById("post-noise");
+
+        let replicateApiKey = "";
+        let openaiApiKey = "";
+        let processingHistory = [];
+
+        let currentImageURL = null;
+        let currentFile = null;
+        let openCvReady = false;
+        let pendingImage = null;
+        let decisions = null;
+
+        function handleImage(file){
+            if (!file){
+                return;
+            }
+
+            const allowedTypes = ["image/png", "image/jpeg"];
+            if (!allowedTypes.includes(file.type)){
+                alert("Formato inválido! Selecione PNG ou JPG.");
+                
+                return;
+            }
+
+            const imageURL = URL.createObjectURL(file);
+            const image = new Image();
+
+            image.onload = function (){
+                if (currentImageURL){
+                    URL.revokeObjectURL(currentImageURL);
+            
+                }
+
+                currentImageURL = imageURL;
+
+                imagePreview.src = currentImageURL;
+
+                imageName.textContent = `Arquivo ${file.name}`;
+
+                imageDimensions.textContent = `Dimensões: ${image.width} × ${image.height} pixels`;
+
+                previewArea.hidden = false;
+                analysisArea.hidden = false;
+
+                analyzeImage(image);
+            
+            };
+
+            image.onerror = function (){
+                URL.revokeObjectURL(imageURL);
+                alert("Não foi possível carregar essa imagem.")
+            
+            };
+
+            currentFile = file;
+            image.src = imageURL;
+        }
+
+        function initializeOpenCv(){
+            openCvReady = true;
+
+            console.log("OpenCV.js carregado com sucesso!");
+
+            if (pendingImage){
+                analyzeImage(pendingImage);
+                
+                pendingImage = null;
+            
+            }
+        }
+
+        function calculateImageMetrics(image){
+            const width = image.naturalWidth;
+            const height = image.naturalHeight;
+
+            const megapixels = (width * height) / 1000000;
+
+            let src = null;
+            let gray = null;
+            let laplacian = null;
+            let mean = null;
+            let stddev = null;
+            let denoised = null;
+            let noise = null;
+
+            try {
+
+                src = cv.imread(image);
+
+                gray = new cv.Mat();
+                laplacian = new cv.Mat();
+                mean = new cv.Mat();
+                stddev = new cv.Mat();
+                denoised = new cv.Mat();
+                noise = new cv.Mat();
+
+                cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+
+                cv.Laplacian(gray, laplacian, cv.CV_64F);
+                cv.meanStdDev(laplacian, mean, stddev);
+
+                const sharpness = Math.pow(stddev.doubleAt(0, 0), 2);
+
+                cv.meanStdDev(gray, mean, stddev);
+                const brightness = mean.doubleAt(0, 0);
+
+                cv.meanStdDev(gray, mean, stddev);
+                const contrast = stddev.doubleAt(0, 0);
+
+                cv.medianBlur(gray, denoised, 3);
+                cv.absdiff(gray, denoised, noise);
+                cv.meanStdDev(noise, mean, stddev);
+
+                const noiseLevel = mean.doubleAt(0, 0);
+
+                return {
+                    width,
+                    height,
+                    megapixels,
+                    sharpness,
+                    brightness,
+                    contrast,
+                    noise: noiseLevel
+                };
+
+            } finally {
+
+                if (src) src.delete();
+                if (gray) gray.delete();
+                if (laplacian) laplacian.delete();
+                if (mean) mean.delete();
+                if (stddev) stddev.delete();
+                if (denoised) denoised.delete();
+                if (noise) noise.delete();
+
+            }
+        }
+
+        function analyzeImage(image){
+            if (!openCvReady){
+                pendingImage = image;
+                
+                analysisStatus.textContent = "Aguardando OpenCV.js...";
+                
+                return;
+            }
+
+            analysisStatus.textContent = "Analisando imagem...";
+            resolutionResult.textContent = "";
+            megapixelsResult.textContent = "";
+            sharpnessResult.textContent = "";
+            brightnessResult.textContent = "";
+            contrastResult.textContent = "";
+            noiseResult.textContent = "";
+
+
+            try {
+                const metrics = calculateImageMetrics(image);
+
+                decisions = decisionAlgorithm(metrics);
+
+                displayDecisions(decisions);
+                displayProcessingParameters(decisions);
+
+                console.log("Métricas da imagem:", metrics);
+                console.log("Decisões do algoritmo:", decisions);
+
+                
+                resolutionResult.textContent =
+                    `Resolução: ${metrics.width} × ${metrics.height} pixels`;
+
+                megapixelsResult.textContent =
+                    `Megapixels: ${metrics.megapixels.toFixed(2)} MP`;
+
+                sharpnessResult.textContent =
+                    `Variância do Laplaciano: ${metrics.sharpness.toFixed(2)}`;
+
+                brightnessResult.textContent =
+                    `Luminosidade: ${metrics.brightness.toFixed(2)}`;
+
+                contrastResult.textContent =
+                    `Contraste: ${metrics.contrast.toFixed(2)}`;
+
+                noiseResult.textContent =
+                    `Estimativa de ruído: ${metrics.noise.toFixed(2)}`;
+
+                analysisStatus.textContent = "Análise concluída!";
+
+            } catch (error) {
+
+                console.error("Erro na análise:", error);
+
+                analysisStatus.textContent =
+                    "Não foi possível analisar a imagem.";
+
+            }
+            
+        }
+
+        function analyzeProcessedImage(image){
+            try {
+                const metrics = calculateImageMetrics(image);
+
+                console.log("Métricas da imagem processada:", metrics);
+
+                postResolution.textContent =
+                    `Resolução: ${metrics.width} × ${metrics.height} pixels`;
+
+                postMegapixels.textContent =
+                    `Megapixels: ${metrics.megapixels.toFixed(2)} MP`;
+
+                postSharpness.textContent =
+                    `Variância do Laplaciano: ${metrics.sharpness.toFixed(2)}`;
+
+                postBrightness.textContent =
+                    `Luminosidade: ${metrics.brightness.toFixed(2)}`;
+
+                postContrast.textContent =
+                    `Contraste: ${metrics.contrast.toFixed(2)}`;
+
+                postNoise.textContent =
+                    `Estimativa de ruído: ${metrics.noise.toFixed(2)}`;
+
+                postAnalysisArea.style.display = "block";
+
+                return metrics;
+
+            } catch (error) {
+
+                console.error("Erro na análise pós-processamento:", error);
+
+                postAnalysisArea.style.display = "none";
+
+                return null;
+            }
+        }
+
+        function decisionAlgorithm(metrics){
+            const decisions = {
+                classifications: {},
+                observations: [],
+                processingParameters: {
+                    upscale_mode: "target",
+                    factor: null,
+                    enhance_details: null,
+                    enhance_realism: null,
+                    output_format: "jpg",
+                    output_quality: 90
+                }
+            };
+
+            decisions.processingParameters.target = calculateTargetMegapixels(metrics);
+
+            //---Classificação de luminosidade
+            if (metrics.brightness < 50){
+                decisions.classifications.brightness = "Baixa";
+                decisions.observations.push("Imagem com baixa luminosidade.");
+            
+            }
+            else if (metrics.brightness > 120){
+                decisions.classifications.brightness = "Alta";
+                decisions.observations.push("Imagem com alta luminosidade");
+            
+            }
+            else{
+                decisions.classifications.brightness = "Adequada";
+            
+            }
+            //---Classificação de contraste
+            if (metrics.contrast < 40){
+                decisions.classifications.contrast = "Baixo";
+                decisions.observations.push("Imagem com baixo contraste.");
+            
+            }
+            else if (metrics.contrast > 80){
+                decisions.classifications.contrast = "Alto";
+                decisions.observations.push("Imagem com alto contraste.");
+            
+            }
+            else{
+                decisions.classifications.contrast = "Adequado";
+            
+            }
+            //---Classificação de nitidez
+            if (metrics.sharpness < 60){
+                decisions.classifications.sharpness = "Baixa";
+                decisions.observations.push("Imagem com baixa nitidez.");
+            
+            }
+            else if (metrics.sharpness > 160){
+                decisions.classifications.sharpness = "Alta";
+                decisions.observations.push("Imagem com elevada resposta de nitidez pelo Laplaciano.");
+            
+            }
+            else{
+                decisions.classifications.sharpness = "Adequada";
+            
+            }
+            //---Classificação de ruído estimado
+            if (metrics.noise < 0.5){
+                decisions.classifications.noise = "Baixo";
+                decisions.observations.push("Imagem com baixo ruído.");
+            
+            }
+            else if (metrics.noise > 3){
+                decisions.classifications.noise = "Alto";
+                decisions.observations.push("Imagem com alto ruído.");
+            
+            }
+            else{
+                decisions.classifications.noise = "Adequado";
+            
+            }
+            //---Classificação de resolução
+            if (metrics.megapixels < 1){
+                decisions.classifications.megapixels = "Baixa";
+                decisions.observations.push("Imagem com baixa quantidade de megapixels.")
+            
+            }
+            else{
+                decisions.classifications.megapixels = "Adequada";
+            
+            }
+            //---Aprimoramento de detalhes
+            if (metrics.sharpness < 60 && metrics.noise <= 3){
+                decisions.processingParameters.enhance_details = true;
+            
+            }
+            //---Arimoramento de realismo
+            if (metrics.sharpness < 60 && metrics.noise < 1){
+                decisions.processingParameters.enhance_realism = true;
+            
+            }
+
+            return decisions;
+        }
+
+        function calculateTargetMegapixels(metrics){
+            const desiredFactor = 4;
+            const maxMegaPixels = 8;
+            const minMegaPixels = 1;
+
+            const target = Math.min(
+                metrics.megapixels * desiredFactor, maxMegaPixels
+            );
+
+            return Number(
+                Math.max(minMegaPixels, target).toFixed(2)
+            );
+        }
+
+        function displayDecisions(decisions){
+            classificationResults.innerHTML = "";
+
+            for (const metric in decisions.classifications){
+                const paragraph = document.createElement("p");
+
+                paragraph.textContent = 
+                    `${metric}: ${decisions.classifications[metric]}`;
+
+            
+                classificationResults.appendChild(paragraph);
+            }
+
+            decisionObservations.innerHTML = "";
+
+            decisions.observations.forEach(observations => {
+                const item = document.createElement("li");
+
+                item.textContent = observations;
+
+                decisionObservations.appendChild(item);
+            });
+        }
+
+        function displayProcessingParameters(decisions){
+            const parameters = decisions.processingParameters;
+
+            upscaleModeResult.textContent =
+                `Modo de ampliação: ${parameters.upscale_mode}`;
+
+            targetResult.textContent =
+                `Megapixels de saída: ${parameters.target}MP`;
+
+            detailsResult.textContent = 
+                `Aprimoramento de detalhes: ${parameters.enhance_details ? "Ativado" : "Desativado"}`;
+        
+            realismResult.textContent = 
+                `Aprimoramento de realismo: ${parameters.enhance_realism ? "Ativado" : "Desativado"}`;
+                
+        }
+        
+        function convertImageToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function addHistoryEntry(fileName, imageUrl, comparison) {
+            const entry = {
+                fileName: fileName,
+                date: new Date(),
+                imageUrl: imageUrl,
+                comparison: comparison || "Comparação não disponível."
+            };
+
+            processingHistory.unshift(entry);
+
+            const card = document.createElement("article");
+
+            const title = document.createElement("h4");
+            title.textContent = entry.fileName;
+
+            const date = document.createElement("p");
+            date.textContent = entry.date.toLocaleString("pt-BR");
+
+            const image = document.createElement("img");
+            image.src = entry.imageUrl;
+            image.alt = "Imagem processada";
+            image.style.maxWidth = "250px";
+            image.style.height = "auto";
+
+            const report = document.createElement("p");
+            report.textContent = entry.comparison;
+
+            card.appendChild(title);
+            card.appendChild(date);
+            card.appendChild(image);
+            card.appendChild(report);
+
+            historyList.prepend(card);
+
+            historyArea.style.display = "block";
+        }
+
+        async function upscaleImage(){
+            if (!ethicalConsent.checked) {
+                throw new Error("Confirme a autorização de uso da imagem antes de continuar.");
+            }
+
+            if (!replicateApiKey || !openaiApiKey) {
+                throw new Error("Configure e salve as duas chaves de API antes de processar.");
+            }
+
+            try{
+                const file = currentFile;
+
+                if (!file){
+                    throw new Error("Nenhuma imagem selecionada");
+
+                }
+
+                if (!decisions || !decisions.processingParameters){
+                    throw new Error("Diagnóstico da imagem não encontrado");
+                
+                }
+
+                const imageBase64 = await convertImageToBase64(file);
+
+                const parameters = decisions.processingParameters;
+
+                console.log("Enviando imagem para processamento...");
+
+                const response = await fetch("http://localhost:3000/api/upscale", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-Replicate-Api-Key": replicateApiKey
+                    },
+                    body: JSON.stringify({
+                        image: imageBase64,
+                        target: parameters.target,
+                        enhance_details: parameters.enhance_details,
+                        enhance_realism: parameters.enhance_realism
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok){
+                    throw new Error(result.error || "Erro ao processar imagem.")
+                }
+
+                console.log("Imagem processada:", result.image);
+
+                resultArea.style.display = "block";
+
+                resultImage.onload = function () {
+                    console.log("Imagem processada carregada!");
+
+                    analyzeProcessedImage(resultImage);
+                };
+
+                resultImage.onerror = function () {
+                    console.error("Não foi possível carregar a imagem processada.")
+                };
+                
+                resultImage.crossOrigin = "anonymous";
+                resultImage.src = result.image;
+
+                const processedResponse = await fetch(result.image);
+
+                if (!processedResponse.ok) {
+                    throw new Error("Não foi possível obter a imagem processada.");
+                }
+
+                const processedBlob = await processedResponse.blob();
+
+                const processedBase64 = await convertImageToBase64(processedBlob);
+
+                const comparisonText = await compareImages(
+                    imageBase64,
+                    processedBase64
+                );
+
+                addHistoryEntry(
+                    file.name,
+                    result.image,
+                    comparisonText
+                );
+
+                return result.image;
+            
+            } catch(error){
+                console.error("Erro no upscale:", error);
+                throw error;
+            }
+        }
+
+        async function compareImages(originalImage, processedImage){
+            comparisonArea.style.display = "block";
+            comparisonStatus.textContent = "Comparando imagens com IA...";
+            comparisonResult.textContent = "";
+
+            try {
+                const response = await fetch("http://localhost:3000/api/compare", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-OpenAI-Api-Key": openaiApiKey
+                    },
+
+                    body: JSON.stringify({
+                        originalImage: originalImage,
+                        processedImage: processedImage
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success){
+                    throw new Error(data.error || "Erro na comparação.");
+                }
+
+                comparisonStatus.textContent = "Comparação concluída!";
+                comparisonResult.textContent = data.comparison;
+
+                
+                console.log("Relatório da OpenAI:", data.comparison);
+                return data.comparison;
+            
+            } catch(error){
+                console.error("Erro na comparação:", error);
+
+                comparisonStatus.textContent = "Não foi possísvel realizar a comparação.";
+                comparisonResult.textContent = error.message;
+
+                return null;
+            }
+        }
+
+        saveApiKeysButton.addEventListener("click", () => {
+            const replicateKey = replicateKeyInput.value.trim();
+            const openaiKey = openaiKeyInput.value.trim();
+
+            if (!replicateKey || !openaiKey) {
+                apiKeysStatus.textContent = "Preencha as duas chaves de API.";
+
+                return;
+
+            }
+
+            replicateApiKey = replicateKey;
+            openaiApiKey = openaiKey;
+
+            replicateKeyInput.value = "";
+            openaiKeyInput.value = "";
+
+            apiKeysStatus.textContent = "Chaves configuradas com sucesso para esta sessão!";
+        });
+
+        imageInput.addEventListener("change", function (){
+            const file = this.files[0];
+
+            handleImage(file);
+        
+        });
+
+        uploadArea.addEventListener("dragover", function(event){
+            event.preventDefault();
+
+            uploadArea.classList.add("drag-over");
+        
+        });
+
+        uploadArea.addEventListener("dragleave", function(event){
+            event.preventDefault();
+            
+            uploadArea.classList.remove("drag-over");
+        
+        });
+
+        uploadArea.addEventListener("drop", function(event){
+            event.preventDefault();
+
+            uploadArea.classList.remove("drag-over");
+
+            const file = event.dataTransfer.files[0];
+
+            handleImage(file);
+        
+        });
+    
+        upscaleButton.addEventListener("click", async() => {
+            try{
+                upscaleButton.disabled = true;
+                upscaleButton.textContent = "Processando imagem...";
+
+                await upscaleImage();
+
+            } catch (error){
+                alert(error.message);
+            
+            } finally{
+                upscaleButton.disabled = false;
+                upscaleButton.textContent = "Ampliar imagem com IA";
+            }
+        })
+
+    </script>
+
+    <script>
+        var Module = {
+            onRuntimeInitialized: function(){
+                initializeOpenCv();
+            }
+        };
+    </script>
+    
+    <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+</body>
+</html>
